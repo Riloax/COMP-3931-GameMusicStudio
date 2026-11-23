@@ -2,14 +2,14 @@ from player import load_audio, play_audio
 from effects import bit_crush, downsample, fade, low_pass, echo, reverb, tremolo, heartbeat, mix 
 from states import cathedral, drunk, stunned, underwater, flooded_cave, low_health, flashback, original
 
-bg3, sr = load_audio("tracks/bg3_soundtrack.wav")
-witcher3, sr = load_audio("tracks/witcher3-2.wav")
-cp2077, sr = load_audio("tracks/cp2077.wav")
-exp33, sr = load_audio("tracks/exp33-2.wav")
-rdr2, sr = load_audio("tracks/rdr.wav")
-sot, sr = load_audio("tracks/sot.wav")
-ac, sr = load_audio("tracks/ac.wav")
-unch, sr = load_audio("tracks/unch.wav")
+bg3, sr = load_audio("tracks/Baldurs Gate 3.wav")
+witcher3, sr = load_audio("tracks/Witcher 3.wav")
+cp2077, sr = load_audio("tracks/Cyberpunk 2077.wav")
+exp33, sr = load_audio("tracks/C.O. Expedition 33.wav")
+rdr2, sr = load_audio("tracks/Red Dead Redemtion 2.wav")
+sot, sr = load_audio("tracks/Sea of Thieves.wav")
+ac, sr = load_audio("tracks/Assassins Creed.wav")
+unch, sr = load_audio("tracks/Uncharted.wav")
 
 bg3 = bg3[: int(10 * sr)]
 witcher3 = witcher3[: int(10 * sr)]
