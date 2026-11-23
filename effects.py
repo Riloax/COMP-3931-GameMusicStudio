@@ -138,6 +138,7 @@ def mix(original, processed, amount):
 
     return (1 - amount) * original + amount * processed
 
+# ---------------------------------------------------------------------------------------
 
 def chorus(audio, sr, rate=0.4, depth_ms=8.0, base_ms=15.0, amount=0.5):
     n = len(audio)
