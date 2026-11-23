@@ -1,5 +1,6 @@
 from player import load_audio, play_audio
-from effects import bit_crush, downsample, fade, low_pass, echo, reverb, tremolo, heartbeat
+from effects import bit_crush, downsample, fade, low_pass, echo, reverb, tremolo, heartbeat, mix 
+from states import cave
 
 bg3, sr = load_audio("tracks/bg3_soundtrack.wav")
 witcher3, sr = load_audio("tracks/witcher3-2.wav")
@@ -9,10 +10,6 @@ rdr2, sr = load_audio("tracks/rdr.wav")
 sot, sr = load_audio("tracks/sot.wav")
 ac, sr = load_audio("tracks/ac.wav")
 unch, sr = load_audio("tracks/unch.wav")
-
-
-# Hangi efekti denemek istiyorsan onun satırının başındaki # işaretini kaldır:
-# play_audio(low_pass(data, sr, cutoff=800), sr)
 
 bg3 = bg3[: int(10 * sr)]
 witcher3 = witcher3[: int(10 * sr)]
@@ -24,7 +21,10 @@ ac = ac[: int(10 * sr)]
 unch = unch[: int(10 * sr)]
 
 print("Playing original audio...")
-play_audio(fade(bg3, sr),sr)
+play_audio(fade(sot, sr),sr)
+
+print("playing cave audio...")
+play_audio(cave(sot, sr), sr)
 
 # print("playing bit_crushed audio...")
 # play_audio(bit_crush(downsample(ac, sr, factor=8), bits=8), sr)

@@ -157,3 +157,4 @@ def chorus(audio, sr, rate=0.4, depth_ms=8.0, base_ms=15.0, amount=0.5):
 
     # Blend the delayed copy with the original
     return (1 - amount) * audio + amount * delayed
+
