@@ -33,7 +33,7 @@ def flooded_cave(audio, sr):
 
 def low_health(audio, sr):
     wet = low_pass(audio, sr, cutoff=800)
-    wet = downsample(wet, sr, factor=4, anti_alias=False)
+    wet = downsample(wet, sr, factor=2, anti_alias=False)
     wet = bit_crush(wet, bits=8)
     wet = heartbeat(wet, sr, bpm=60, depth=0.5)
     return wet
