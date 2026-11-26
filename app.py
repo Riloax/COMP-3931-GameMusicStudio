@@ -1,12 +1,16 @@
 import sys
+import time
 from pathlib import Path
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout,
     QLabel, QComboBox, QPushButton, QProgressBar, QSlider,
 )
+import sounddevice as sd
 
+from effects import fade
+from player import load_audio, build_timeline
 from states import STATES
 
 TRACKS_DIR = Path("tracks")
@@ -87,15 +91,50 @@ class MainWindow(QWidget):
 
         # Create a horizontal layout for the play and stop buttons
         buttons = QHBoxLayout()
-        self.play_buttion = QPushButton("Play")
+        self.play_button = QPushButton("Play")
         self.stop_button = QPushButton("Stop")
-        buttons.addWidget(self.play_buttion)
+        buttons.addWidget(self.play_button)
         buttons.addWidget(self.stop_button)
         main.addLayout(buttons)
 
         main.addStretch()
 
+        self.play_button.clicked.connect(self.play)
+        self.stop_button.clicked.connect(self.stop)
 
+        self.timer = QTimer()
+        self.timer.setInterval(50)
+        self.timer.timeout.connect(self.update_progress)
+        self.progress.setRange(0, 1000)
+
+
+    def play(self):
+        self.stop()
+
+        audio, sr = load_audio(self.track_box.currentData())
+        names = [box.currentText() for box in self.slot_boxes]
+        amount = self.amount_slider.value() / 100
+
+        result = build_timeline(audio, sr, names, amount)
+        result = fade(result, sr)
+
+        sd.play(result, sr)
+        self.duration = len(result) / sr
+        self.start_time = time.monotonic()
+        self.timer.start()
+
+    def stop(self):
+        sd.stop()
+        self.timer.stop()
+        self.progress.setValue(0)
+
+    def update_progress(self):
+        elapsed = time.monotonic() - self.start_time
+        if elapsed >= self.duration:
+            self.timer.stop()
+            self.progress.setValue(1000)
+            return
+        self.progress.setValue(int(elapsed / self.duration * 1000))
 
 
 

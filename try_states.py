@@ -26,8 +26,8 @@ unch = unch[: int(10 * sr)]
 # print("playing underwater audio...")
 # play_audio(fade(underwater(cp2077, sr), sr), sr)
 
-# print("playing low_health audio...")
-# play_audio(fade(low_health(cp2077, sr), sr), sr)
+print("playing low_health audio...")
+play_audio(fade(low_health(cp2077, sr), sr), sr)
 
 # print("playing flashback audio...")
 # play_audio(fade(flashback(cp2077, sr), sr), sr)
@@ -41,5 +41,5 @@ unch = unch[: int(10 * sr)]
 # print("playing drunk audio...")
 # play_audio(fade(drunk(cp2077, sr), sr), sr)
 
-print("playing stunned audio...")
-play_audio(fade(stunned (rdr2, sr), sr), sr)
+# print("playing stunned audio...")
+# play_audio(fade(stunned (rdr2, sr), sr), sr)
