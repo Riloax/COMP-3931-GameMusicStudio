@@ -51,34 +51,42 @@ def stunned(audio, sr):
 
 STATES = {
     "Original": {
+        "color" : "#9aa0a6",
         "chain" : original,
         "techniques" : ["None (Original)"]
     },
     "Cathedral": {
+        "color" : "#d9a944",
         "chain" : cathedral,
         "techniques" : ["Reverb"]
     },
     "Drunk": {
+        "color" : "#a66be0",
         "chain" : drunk,
         "techniques" : ["Low Pass", "Chorus", "Tremolo"]
     },
     "Underwater": {
+        "color" : "#2cb7c9",
         "chain" : underwater,
         "techniques" : ["Low Pass", "Tremolo"]
     },
     "Flooded Cave": {
+        "color" : "#3f7fd6",
         "chain" : flooded_cave,
         "techniques" : ["Reverb", "Low Pass"]
     },
     "Low Health": {
+        "color" : "#e04848",
         "chain" : low_health,
         "techniques" : ["Low Pass", "Downsample", "Bit Crush", "Heartbeat"]
     },
     "Flashback": {
+        "color" : "#c4956a",
         "chain" : flashback,
         "techniques" : ["Downsample", "Bit Crush"]
     },
     "Stunned": {
+        "color" : "#d8dde6",
         "chain" : stunned,
         "techniques" : ["Low Pass", "Echo", "Chorus"]
     }
@@ -87,4 +95,4 @@ STATES = {
 def apply_state(audio, sr, state_name, amount=1.0):
     chain = STATES[state_name]["chain"]
     processed_audio = chain(audio, sr)
-    return mix(audio, processed_audio, amount)
+    return mix(audio, processed_audio, amount)

@@ -5,7 +5,7 @@ from pathlib import Path
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout,
-    QLabel, QComboBox, QPushButton, QProgressBar, QSlider,
+    QLabel, QComboBox, QPushButton, QProgressBar, QSlider, QFrame,
 )
 import sounddevice as sd
 
@@ -17,13 +17,85 @@ TRACKS_DIR = Path("tracks")
 SLOT_COUNT = 4
 DEFAULT_ORDER = ["Cathedral", "Underwater", "Low Health", "Flashback"]
 
+STYLE = """
+QWidget {
+    background-color: #15171d;
+    color: #e6e6e6;
+    font-family: "Segoe UI";
+    font-size: 14px;
+}
+QLabel { background: transparent; }
+QLabel#title { font-size: 26px; font-weight: 600; }
+QLabel#subtitle { color: #8b90a0; }
+
+QComboBox {
+    background-color: #232631;
+    border: 1px solid #343846;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+QComboBox:hover { border-color: #5a6075; }
+QComboBox QAbstractItemView {
+    background-color: #232631;
+    selection-background-color: #3a3f52;
+}
+
+QFrame#slotCard {
+    background-color: #1c1f27;
+    border-radius: 10px;
+}
+
+QProgressBar {
+    background-color: #232631;
+    border: none;
+    border-radius: 4px;
+}
+QProgressBar::chunk {
+    background-color: #4f8cff;
+    border-radius: 4px;
+}
+
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #232631;
+    border-radius: 3px;
+}
+QSlider::sub-page:horizontal {
+    background: #4f8cff;
+    border-radius: 3px;
+}
+QSlider::handle:horizontal {
+    width: 16px;
+    margin: -6px 0;
+    border-radius: 8px;
+    background: #e6e6e6;
+}
+
+QPushButton {
+    background-color: #232631;
+    border: 1px solid #343846;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+}
+QPushButton:hover { background-color: #2c3040; }
+QPushButton#playButton {
+    background-color: #4f8cff;
+    border: none;
+    color: white;
+}
+QPushButton#playButton:hover { background-color: #6a9dff; }
+"""
+
 class MainWindow(QWidget):
 
     def update_techniques(self):
-        for box, label in zip(self.slot_boxes, self.slot_labels):
-            techniques = STATES[box.currentText()]["techniques"]
-            lines = [f"• {t}" for t in techniques]
+        for box, label, card in zip(self.slot_boxes, self.slot_labels, self.slot_cards):
+            state = STATES[box.currentText()]
+            lines = [f"• {t}" for t in state["techniques"]]
             label.setText("Techniques:\n" + "\n".join(lines))
+            card.setStyleSheet(
+                f"QFrame#slotCard {{ border-top: 4px solid {state['color']}; }}")
 
 
 
@@ -37,6 +109,15 @@ class MainWindow(QWidget):
         # Create the main layout and set it for the window
         main = QVBoxLayout()
         self.setLayout(main)
+
+        # Title
+        title = QLabel("Game Music Atmosphere Studio")
+        title.setObjectName("title")
+        subtitle = QLabel("Pick a soundtrack, build a timeline of game states, press Play.")
+        subtitle.setObjectName("subtitle")
+        main.addWidget(title)
+        main.addWidget(subtitle)
+        main.addSpacing(10)
 
         # Create the top layout for track selection
         top = QHBoxLayout()
@@ -58,6 +139,7 @@ class MainWindow(QWidget):
         grid = QGridLayout()
         self.slot_boxes = []
         self.slot_labels = []
+        self.slot_cards = []
         for i in range(SLOT_COUNT):
             box = QComboBox()
             box.addItems(list(STATES))
@@ -66,12 +148,19 @@ class MainWindow(QWidget):
             label = QLabel()
             label.setAlignment(Qt.AlignmentFlag.AlignTop)
 
-            grid.addWidget(box, 0, i)
-            grid.addWidget(label, 1, i)
+            card = QFrame()
+            card.setObjectName("slotCard")
+            card_layout = QVBoxLayout(card)
+            card_layout.addWidget(box)
+            card_layout.addWidget(label)
+            card_layout.addStretch()
+
+            grid.addWidget(card, 0, i)
             grid.setColumnStretch(i, 1)
 
             self.slot_boxes.append(box)
             self.slot_labels.append(label)
+            self.slot_cards.append(card)
             box.currentTextChanged.connect(self.update_techniques)
         main.addLayout(grid)
         self.update_techniques()
@@ -91,8 +180,9 @@ class MainWindow(QWidget):
 
         # Create a horizontal layout for the play and stop buttons
         buttons = QHBoxLayout()
-        self.play_button = QPushButton("Play")
-        self.stop_button = QPushButton("Stop")
+        self.play_button = QPushButton("▶  Play")
+        self.play_button.setObjectName("playButton")
+        self.stop_button = QPushButton("■  Stop")
         buttons.addWidget(self.play_button)
         buttons.addWidget(self.stop_button)
         main.addLayout(buttons)
@@ -141,6 +231,7 @@ class MainWindow(QWidget):
 
 if __name__ == "__main__":
         app = QApplication(sys.argv)
+        app.setStyleSheet(STYLE)
         window = MainWindow()
         window.show()
         sys.exit(app.exec())
